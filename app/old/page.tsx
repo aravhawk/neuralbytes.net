@@ -23,8 +23,10 @@ function useTypewriter(text: string, speed = 80) {
   return displayed;
 }
 
+const HEADER_TEXT = "Building AI-integrated experiences and experiments";
+
 export default function Home() {
-  const headerText = useTypewriter("Building AI-integrated experiences and experiments");
+  const headerText = useTypewriter(HEADER_TEXT);
 
   return (
     <>
@@ -45,8 +47,10 @@ export default function Home() {
       <section className="bg-gray-900 min-h-screen flex items-center">
         <div className="container mx-auto px-6 py-32">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 id="main_page_header" className="text-5xl md:text-6xl font-bold text-white mb-8 leading-tight">
-              {headerText}<span className="blinking-cursor">▌</span>
+            <h1 id="main_page_header" className="text-5xl md:text-6xl font-bold text-white mb-8 leading-tight" aria-label={HEADER_TEXT}>
+              <span aria-hidden="true">
+                {headerText}<span className="blinking-cursor">▌</span>
+              </span>
             </h1>
             <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
               We&apos;re dedicated to integrating AI into products and services to create experiences that were never possible before.
