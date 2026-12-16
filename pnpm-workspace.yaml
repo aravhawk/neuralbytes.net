@@ -17,4 +17,3 @@ minimumReleaseAgeExclude:
   - '@next/swc-linux-x64-musl@16.5.2'
   - '@next/swc-win32-arm64-msvc@16.5.2'
   - '@next/swc-win32-x64-msvc@16.5.2'
-  - next@16.5.2
