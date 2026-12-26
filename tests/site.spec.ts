@@ -164,3 +164,23 @@ test("typing does not move the archive content on mobile", async ({ page }) => {
   await expect(title).toHaveText(headline, { timeout: 7000 });
   expect(await top()).toBe(initial);
 });
+
+test("the last cursor frame does not add a line to the archive heading", async ({ page }) => {
+  // At this width “experiments” fits, but “experiment▌” can wrap.
+  await page.setViewportSize({ width: 340, height: 640 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
+  await page.goto("/old");
+  const title = page.locator("h1");
+  await expect(title).toHaveText("▌");
+  const tickMs = 80;
+  await page.clock.runFor((headline.length - 1) * tickMs);
+  await expect(title).toHaveText(headline.slice(0, -1) + "▌");
+  const height = await title.evaluate(el => el.clientHeight);
+  expect(await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  await page.clock.runFor(tickMs);
+  await expect(title).toHaveText(headline);
+  expect(await title.evaluate(el => el.clientHeight)).toBe(height);
+});
