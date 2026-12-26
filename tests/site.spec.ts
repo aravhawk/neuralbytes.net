@@ -49,6 +49,16 @@ for (const path of ["/", "/old"]) {
   });
 }
 
+test("the archive fits a narrow screen with enlarged text", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/old");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished)));
+  expect(await page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
