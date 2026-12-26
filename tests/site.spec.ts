@@ -55,6 +55,17 @@ for (const path of ["/", "/old"]) {
   });
 }
 
+test("a direct link to the archive heading clears the sticky header", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/old#main_page_header");
+  await expect(page.locator("h1:target")).toBeInViewport();
+  const gap = await page.evaluate(() =>
+    document.querySelector("h1")!.getBoundingClientRect().top -
+    document.querySelector("header")!.getBoundingClientRect().bottom);
+  expect(gap).toBeGreaterThanOrEqual(0);
+});
+
 test("the archive fits a narrow screen with enlarged text", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.emulateMedia({ reducedMotion: "reduce" });
