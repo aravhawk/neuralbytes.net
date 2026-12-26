@@ -37,6 +37,22 @@ body {
   overflow-wrap: anywhere;
 }
 
+@media print {
+  #main_page_header {
+    background: white;
+    -webkit-text-fill-color: black;
+  }
+
+  /* Print the complete heading even if the typewriter is mid-word. */
+  .typewriter::before {
+    visibility: visible;
+  }
+
+  .typewriter > span {
+    display: none;
+  }
+}
+
 button, a {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -73,7 +89,7 @@ input:focus, textarea:focus {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .blinking-cursor {
     animation: blink 0.7s step-end infinite;
   }
