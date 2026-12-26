@@ -9,6 +9,12 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const path of ["/", "/old"]) {
+  test(`${path} prints the heading without background graphics`, async ({ page }) => {
+    await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
+    await page.goto(path);
+    await expect(page.locator("h1")).not.toHaveCSS("-webkit-text-fill-color", "rgba(0, 0, 0, 0)");
+  });
+
   test(`${path} has readable text and accessible landmarks`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
