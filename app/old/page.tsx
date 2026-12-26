@@ -1,39 +1,56 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
-
-function useTypewriter(text: string, speed = 80) {
-  const [displayed, setDisplayed] = useState("");
-  const indexRef = useRef(0);
-
-  useEffect(() => {
-    indexRef.current = 0;
-    setDisplayed("");
-
-    const interval = setInterval(() => {
-      indexRef.current++;
-      setDisplayed(text.slice(0, indexRef.current));
-      if (indexRef.current >= text.length) clearInterval(interval);
-    }, speed);
-
-    return () => clearInterval(interval);
-  }, [text, speed]);
-
-  return displayed;
-}
 
 const HEADER_TEXT = "Building AI-integrated experiences and experiments";
 
-export default function Home() {
-  const headerText = useTypewriter(HEADER_TEXT);
+function ArchiveHeading() {
+  // Keep the full heading in the HTML and on the first hydration render.
+  const [displayed, setDisplayed] = useState(HEADER_TEXT);
 
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
+
+    let index = 0;
+    setDisplayed("");
+    const interval = window.setInterval(() => {
+      index++;
+      if (index === HEADER_TEXT.length) finish();
+      else setDisplayed(HEADER_TEXT.slice(0, index));
+    }, 80);
+
+    function stop() {
+      window.clearInterval(interval);
+      reducedMotion.removeEventListener("change", finish);
+    }
+
+    function finish() {
+      stop();
+      setDisplayed(HEADER_TEXT);
+    }
+
+    reducedMotion.addEventListener("change", finish);
+    return stop;
+  }, []);
+
+  return (
+    <h1 id="main_page_header" className="typewriter text-5xl md:text-6xl font-bold text-white mb-8 leading-tight" aria-label={HEADER_TEXT}>
+      <span aria-hidden="true">
+        {displayed}{displayed !== HEADER_TEXT && <span className="blinking-cursor">▌</span>}
+      </span>
+    </h1>
+  );
+}
+
+export default function Home() {
   return (
     <>
       <header className="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
         <div className="container mx-auto flex flex-wrap px-6 py-4 flex-col md:flex-row items-center">
           <a className="flex items-center text-white mb-3 md:mb-0 font-semibold tracking-tight" href="https://neuralbytes.net">
-            <Image src="/images/neuralbytes_logo.png" alt="NeuralBytes" width={40} height={40} className="rounded-lg" />
+            <Image src="/images/neuralbytes_logo.png" alt="" width={40} height={40} className="rounded-lg" />
             <span className="ml-3 text-lg">NeuralBytes</span>
           </a>
           <nav className="md:ml-auto flex items-center text-sm space-x-8">
@@ -44,121 +61,119 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="bg-gray-900 min-h-screen flex items-center">
-        <div className="container mx-auto px-6 py-32">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 id="main_page_header" className="text-5xl md:text-6xl font-bold text-white mb-8 leading-tight" aria-label={HEADER_TEXT}>
-              <span aria-hidden="true">
-                {headerText}<span className="blinking-cursor">▌</span>
-              </span>
-            </h1>
-            <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-              We&apos;re dedicated to integrating AI into products and services to create experiences that were never possible before.
-            </p>
+      <main>
+        <section className="bg-gray-900 min-h-screen flex items-center">
+          <div className="container mx-auto px-6 py-32">
+            <div className="max-w-4xl mx-auto text-center">
+              <ArchiveHeading />
+              <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+                We&apos;re dedicated to integrating AI into products and services to create experiences that were never possible before.
+              </p>
 
-            <div className="max-w-md mx-auto">
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                <div className="bg-gray-800/50 rounded-lg p-1 flex items-center border border-gray-700">
-                  <input
-                    type="email"
-                    placeholder="Enter your email"
-                    disabled
-                    className="flex-1 bg-transparent text-white px-4 py-3 outline-none placeholder-gray-500 cursor-not-allowed"
-                  />
+              <div className="max-w-md mx-auto">
+                <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+                  <div className="bg-gray-800/50 rounded-lg p-1 flex flex-col sm:flex-row items-stretch border border-gray-700">
+                    <input
+                      type="email"
+                      placeholder="Enter your email"
+                      disabled
+                      className="min-w-0 flex-1 bg-transparent text-white px-4 py-3 outline-none placeholder-gray-500 cursor-not-allowed"
+                    />
+                    <button
+                      type="submit"
+                      disabled
+                      className="bg-red-500 text-white font-medium px-6 py-3 rounded-md opacity-60 cursor-not-allowed"
+                    >
+                      Subscribe
+                    </button>
+                  </div>
+                  <p className="text-sm text-gray-400">Subscriptions are no longer active.</p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-gray-900 py-24">
+          <div className="container mx-auto px-6">
+            <div className="max-w-3xl mx-auto">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl font-bold text-white mb-4">Get in Touch</h2>
+                <p className="text-gray-400 text-lg">Have questions? We&apos;d love to hear from you.</p>
+              </div>
+
+              <div className="bg-gray-800/50 rounded-2xl p-8 md:p-12 border border-gray-700">
+                <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                      <input
+                        id="name"
+                        disabled
+                        name="name"
+                        type="text"
+                        className="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200"
+                        placeholder="John Doe"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                      <input
+                        id="email"
+                        disabled
+                        name="email"
+                        type="email"
+                        className="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200"
+                        placeholder="john@example.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="subject" className="block text-sm font-medium text-gray-400 mb-2">Subject</label>
+                    <input
+                      id="subject"
+                        disabled
+                      name="subject"
+                      type="text"
+                      className="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200"
+                      placeholder="How can we help?"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                    <textarea
+                      id="message"
+                        disabled
+                      name="message"
+                      rows={5}
+                      className="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200 resize-none"
+                      placeholder="Tell us what's on your mind..."
+                    />
+                  </div>
+
                   <button
                     type="submit"
                     disabled
-                    className="bg-red-500 text-white font-medium px-6 py-3 rounded-md opacity-60 cursor-not-allowed"
+                    className="w-full bg-red-500 text-white font-semibold py-4 rounded-lg opacity-60 cursor-not-allowed"
                   >
-                    Subscribe
+                    Send Message
                   </button>
-                </div>
-                <p className="text-sm text-gray-500">Subscriptions are no longer active.</p>
-              </form>
+
+                  <p className="text-sm text-gray-400 text-center mt-4">The contact form is no longer active.</p>
+                </form>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-gray-900 py-24">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-white mb-4">Get in Touch</h2>
-              <p className="text-gray-400 text-lg">Have questions? We&apos;d love to hear from you.</p>
-            </div>
-
-            <div className="bg-gray-800/50 rounded-2xl p-8 md:p-12 border border-gray-700">
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2">Name</label>
-                    <input
-                      id="name"
-                      disabled
-                      name="name"
-                      type="text"
-                      className="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200"
-                      placeholder="John Doe"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-2">Email</label>
-                    <input
-                      id="email"
-                      disabled
-                      name="email"
-                      type="email"
-                      className="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200"
-                      placeholder="john@example.com"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-gray-400 mb-2">Subject</label>
-                  <input
-                    id="subject"
-                      disabled
-                    name="subject"
-                    type="text"
-                    className="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200"
-                    placeholder="How can we help?"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2">Message</label>
-                  <textarea
-                    id="message"
-                      disabled
-                    name="message"
-                    rows={5}
-                    className="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors duration-200 resize-none"
-                    placeholder="Tell us what's on your mind..."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled
-                  className="w-full bg-red-500 text-white font-semibold py-4 rounded-lg opacity-60 cursor-not-allowed"
-                >
-                  Send Message
-                </button>
-
-                <p className="text-sm text-gray-500 text-center mt-4">The contact form is no longer active.</p>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <footer className="bg-gray-900 border-t border-gray-800">
         <div className="container mx-auto px-6 py-12">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <div className="flex items-center mb-6 md:mb-0">
-              <Image src="/images/neuralbytes_logo.png" alt="NeuralBytes" width={40} height={40} className="rounded-lg" />
+              <Image src="/images/neuralbytes_logo.png" alt="" width={40} height={40} className="rounded-lg" />
               <span className="ml-3 text-white font-semibold text-lg">NeuralBytes</span>
             </div>
 
@@ -171,7 +186,7 @@ export default function Home() {
               </a>
             </div>
 
-            <p className="text-sm text-gray-500">&copy; 2024-2025 NeuralBytes, Inc.</p>
+            <p className="text-sm text-gray-400">&copy; 2024-2025 NeuralBytes, Inc.</p>
           </div>
         </div>
       </footer>
