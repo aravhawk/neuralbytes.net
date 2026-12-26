@@ -47,13 +47,13 @@ function ArchiveHeading() {
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
-        <div className="container mx-auto flex flex-wrap px-6 py-4 flex-col md:flex-row items-center">
-          <a className="flex items-center text-white mb-3 md:mb-0 font-semibold tracking-tight" href="https://neuralbytes.net">
+      <header className="[@media(min-height:30rem)]:sticky top-0 z-50 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
+        <div className="container mx-auto flex flex-wrap px-[24px] py-4 flex-col md:flex-row items-center">
+          <a className="flex flex-wrap justify-center items-center gap-x-3 text-white mb-3 md:mb-0 font-semibold tracking-tight" href="https://neuralbytes.net">
             <Image src="/images/neuralbytes_logo.png" alt="" width={40} height={40} className="rounded-lg" />
-            <span className="ml-3 text-lg">NeuralBytes</span>
+            <span className="text-lg">NeuralBytes</span>
           </a>
-          <nav className="md:ml-auto flex items-center text-sm space-x-8">
+          <nav className="md:ml-auto flex flex-wrap items-center justify-center text-sm gap-x-3 gap-y-2 sm:gap-x-8">
             <a className="text-gray-400 hover:text-white transition-colors duration-200" href="/">&larr; Back</a>
             <a className="text-gray-400 hover:text-white transition-colors duration-200" href="https://intergalacticpro.neuralbytes.net">IntergalacticPro</a>
             <a className="text-gray-400 hover:text-white transition-colors duration-200" href="https://alphapredict.neuralbytes.net">AlphaPredict</a>
@@ -63,7 +63,7 @@ export default function Home() {
 
       <main>
         <section className="bg-gray-900 min-h-screen flex items-center">
-          <div className="container mx-auto px-6 py-32">
+          <div className="container mx-auto px-[24px] py-32">
             <div className="max-w-4xl mx-auto text-center">
               <ArchiveHeading />
               <p className="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
@@ -95,14 +95,14 @@ export default function Home() {
         </section>
 
         <section className="bg-gray-900 py-24">
-          <div className="container mx-auto px-6">
+          <div className="container mx-auto px-[24px]">
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-4xl font-bold text-white mb-4">Get in Touch</h2>
                 <p className="text-gray-400 text-lg">Have questions? We&apos;d love to hear from you.</p>
               </div>
 
-              <div className="bg-gray-800/50 rounded-2xl p-8 md:p-12 border border-gray-700">
+              <div className="bg-gray-800/50 rounded-2xl p-6 sm:p-8 md:p-12 border border-gray-700">
                 <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
@@ -170,11 +170,11 @@ export default function Home() {
       </main>
 
       <footer className="bg-gray-900 border-t border-gray-800">
-        <div className="container mx-auto px-6 py-12">
+        <div className="container mx-auto px-[24px] py-12">
           <div className="flex flex-col md:flex-row items-center justify-between">
-            <div className="flex items-center mb-6 md:mb-0">
+            <div className="flex flex-wrap justify-center items-center gap-x-3 mb-6 md:mb-0">
               <Image src="/images/neuralbytes_logo.png" alt="" width={40} height={40} className="rounded-lg" />
-              <span className="ml-3 text-white font-semibold text-lg">NeuralBytes</span>
+              <span className="text-white font-semibold text-lg">NeuralBytes</span>
             </div>
 
             <div className="flex items-center space-x-6 mb-6 md:mb-0">
