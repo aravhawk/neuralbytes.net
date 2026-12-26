@@ -5,6 +5,13 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
 }
 
+/* Leave room for the archive's sticky header, including wrapped navigation. */
+@media (min-height: 30rem) {
+  header + main :target {
+    scroll-margin-top: 10rem;
+  }
+}
+
 /* Reserve the final line breaks while the archive heading types. */
 .typewriter {
   display: grid;
