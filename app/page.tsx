@@ -38,7 +38,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="https://arav.pro"
-              className="bg-red-500 hover:bg-red-600 text-white font-medium px-8 py-3 rounded-md transition-colors duration-200"
+              className="bg-red-600 hover:bg-red-700 text-white font-medium px-8 py-3 rounded-md transition-colors duration-200"
             >
               Join the blog at arav.pro
             </a>
