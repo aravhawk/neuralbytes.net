@@ -18,7 +18,7 @@ The app also generates its social share images, sitemap, `robots.txt`, web app m
 
 ## Development
 
-You need Node.js 26.x and pnpm 11.29.0. No environment variables are required.
+You need Node.js 26.x and pnpm 11.29.2. No environment variables are required.
 
 ```sh
 pnpm install
